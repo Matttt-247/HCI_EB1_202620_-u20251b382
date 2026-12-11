@@ -1,0 +1,1323 @@
+/* =========================================================
+   SISTEMA DE COLOR (REGLA 60 - 30 - 10)
+   60% Dominante: Azul Oscuro (#0B192C / #11243E)
+   30% Secundario: Turquesa (#14B8A6 / #0D9488)
+   10% Acento: Blanco (#FFFFFF)
+   ========================================================= */
+:root {
+  --bg-dominant: #0B192C;
+  --bg-surface: #11243E;
+  --bg-surface-alt: #162E4F;
+  --color-turquoise: #14B8A6;
+  --color-turquoise-dark: #0D9488;
+  --color-turquoise-soft: rgba(20, 184, 166, 0.16);
+  --color-white: #FFFFFF;
+  --text-muted: #CBD5E1;
+  --border-subtle: rgba(20, 184, 166, 0.35);
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 12px 28px rgba(3, 10, 22, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dominant);
+  color: var(--color-white);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+
+/* =========================================================
+   HEADER & MENÚ HAMBURGUESA (CONSISTENCIA ENTRE PANTALLAS)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: rgba(11, 25, 44, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--color-turquoise);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.25rem;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.brand-text strong {
+  color: var(--color-turquoise);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-voice-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--bg-surface);
+  color: var(--color-white);
+  border: 1.5px solid var(--color-turquoise);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-voice-mini:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+}
+
+/* Botón Hamburguesa */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-line {
+  width: 22px;
+  height: 2.5px;
+  background-color: var(--color-white);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Drawer Lateral Móvil */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 10, 20, 0.72);
+  z-index: 950;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(320px, 86vw);
+  height: 100vh;
+  background-color: var(--bg-surface);
+  border-left: 3px solid var(--color-turquoise);
+  z-index: 1000;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-drawer[hidden],
+.drawer-backdrop[hidden],
+.modal-backdrop[hidden],
+.demo-modal[hidden] {
+  display: none !important;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.9rem;
+}
+
+.drawer-close {
+  background: transparent;
+  border: 1.5px solid var(--color-white);
+  color: var(--color-white);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.drawer-link {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background-color: var(--bg-dominant);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+.drawer-link.active,
+.drawer-link:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+}
+
+.drawer-accessibility {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.drawer-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   BOTONES Y COMPONENTES BASE
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* 10% Acento Blanco para CTA principales */
+.btn-primary {
+  background-color: var(--color-white);
+  color: var(--bg-dominant);
+}
+
+.btn-primary:hover {
+  background-color: #E2E8F0;
+}
+
+/* 30% Secundario Turquesa */
+.btn-secondary {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-turquoise-dark);
+  color: var(--color-white);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.pill-tag {
+  display: inline-block;
+  background-color: var(--color-turquoise-soft);
+  color: var(--color-turquoise);
+  border: 1px solid var(--color-turquoise);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.section-head {
+  margin-bottom: 1.25rem;
+}
+
+.section-head h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   HERO BANNER
+   ========================================================= */
+.hero-banner {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-copy {
+  max-width: 640px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.hero-copy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.hero-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   BOCETO 1: MÓDULO DE VOZ IA, CONFIRMACIÓN SÍ/NO Y BARRA 87%
+   ========================================================= */
+.ai-console-section {
+  margin-bottom: 2.5rem;
+}
+
+.sketch1-wrapper {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Parte superior del boceto 1 (Figura / Estado + SÍ / NO) */
+.sketch1-top-card {
+  align-self: flex-start;
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 220px;
+}
+
+.ai-person-icon {
+  color: var(--color-turquoise);
+}
+
+.ai-status-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sketch1-mini-decisions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.mini-btn-yes {
+  width: 100%;
+  padding: 0.4rem;
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  font-weight: 800;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-btn-no {
+  width: 72%;
+  padding: 0.25rem;
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--color-white);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Parte central del boceto 1 (Caja redondeada + Círculo de voz a la derecha) */
+.sketch1-middle-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.sketch1-prompt-box {
+  background-color: var(--bg-surface-alt);
+  border: 2px solid var(--color-turquoise);
+  border-radius: 26px;
+  padding: 1.25rem 1.5rem;
+}
+
+.prompt-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-turquoise);
+  margin-bottom: 0.45rem;
+}
+
+.prompt-input {
+  width: 100%;
+  background-color: var(--bg-dominant);
+  border: 1.5px solid var(--color-white);
+  border-radius: 10px;
+  color: var(--color-white);
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.prompt-question {
+  margin: 0.75rem 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.voice-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.chip-preset {
+  background-color: var(--color-turquoise-soft);
+  color: var(--color-white);
+  border: 1px solid var(--color-turquoise);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip-preset:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+}
+
+.sketch1-mic-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mic-circle-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  border: 4px solid var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mic-circle-btn:hover,
+.mic-circle-btn.listening {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 8px rgba(20, 184, 166, 0.28);
+}
+
+.mic-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Barra inferior del boceto 1 (87%) */
+.sketch1-progress-container {
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.progress-meta strong {
+  color: var(--color-turquoise);
+  font-size: 1.05rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 22px;
+  background-color: var(--bg-surface-alt);
+  border: 1.5px solid var(--color-white);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-turquoise-dark), var(--color-turquoise));
+  border-right: 3px solid var(--color-white);
+  transition: width 0.35s ease;
+}
+
+/* =========================================================
+   SEGMENTOS OBJETIVO & CHECKLIST
+   ========================================================= */
+.segments-section {
+  margin-bottom: 2.5rem;
+}
+
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.segment-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.segment-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-turquoise);
+}
+
+.segment-top h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.2rem;
+}
+
+.feature-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ai-feature-box {
+  margin-top: auto;
+  background-color: var(--bg-dominant);
+  border-left: 4px solid var(--color-turquoise);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.checklist-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.checklist-card h2 {
+  margin: 0 0 0.4rem;
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-turquoise);
+  margin-top: 2px;
+}
+
+.checklist-status-box {
+  background-color: var(--bg-dominant);
+  border: 1.5px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+}
+
+/* =========================================================
+   BOCETO 2: CALENDARIO CON "X", HORARIOS EN "E" Y PANEL DERECHO
+   ========================================================= */
+.page-intro {
+  margin-bottom: 1.75rem;
+}
+
+.page-intro h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+}
+
+.page-intro p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.sketch2-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.calendar-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-sub {
+  font-size: 0.82rem;
+  color: var(--color-turquoise);
+  font-weight: 700;
+}
+
+.calendar-header h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.3rem;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot-free {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: var(--color-turquoise);
+}
+
+.dot-busy {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 0.75rem;
+  color: var(--color-white);
+  background-color: #DC2626;
+  border-radius: 3px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+}
+
+.calendar-weekdays {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-turquoise);
+  margin-bottom: 0.45rem;
+}
+
+.cal-day {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-dominant);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.cal-day.empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.cal-day:not(.busy):not(.empty):hover {
+  border-color: var(--color-white);
+  background-color: var(--bg-surface-alt);
+}
+
+.cal-day.selected {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  border-color: var(--color-white);
+}
+
+/* Días marcados con X como en el Boceto 2 */
+.cal-day.busy {
+  background-color: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #FCA5A5;
+  cursor: not-allowed;
+}
+
+.cal-day.busy::after {
+  content: "✕";
+  position: absolute;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #F87171;
+  opacity: 0.9;
+}
+
+/* Lista de horarios con rama en forma de "E" (Boceto 2) */
+.schedule-e-wrapper {
+  margin-top: 1.35rem;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.schedule-date-heading {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  color: var(--color-turquoise);
+}
+
+.e-bracket-list {
+  position: relative;
+  padding-left: 1.4rem;
+  border-left: 5px solid var(--color-turquoise);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.e-slot-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-dominant);
+  color: var(--color-white);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.e-connector {
+  position: absolute;
+  left: -1.4rem;
+  width: 1.4rem;
+  height: 5px;
+  background-color: var(--color-turquoise);
+}
+
+.e-slot-btn.active,
+.e-slot-btn:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  border-color: var(--color-white);
+}
+
+/* Panel derecho de Boceto 2 */
+.sketch2-right-panel {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel-block h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.3rem;
+}
+
+.panel-hint {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-turquoise);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-turquoise);
+  background-color: var(--bg-dominant);
+  color: var(--color-white);
+  font-size: 0.95rem;
+}
+
+.machines-box {
+  margin: 0.85rem 0;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background-color: var(--bg-dominant);
+  border-left: 4px solid var(--color-turquoise);
+}
+
+.machines-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-turquoise);
+}
+
+.machines-box p {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+}
+
+.calc-row {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.budget-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-dominant);
+  border: 1.5px solid var(--color-white);
+  border-radius: 10px;
+}
+
+.budget-total-bar strong {
+  font-size: 1.3rem;
+  color: var(--color-turquoise);
+}
+
+.ai-summary-card {
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.ai-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-spark {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.ai-summary-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ai-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.booking-feedback {
+  margin: 0.85rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--color-turquoise-soft);
+  border: 1px solid var(--color-turquoise);
+  font-weight: 600;
+}
+
+/* =========================================================
+   BOCETO 3: GRILLA 2x3 DE CURSOS + BOTÓN OVALADO "BUSCAR MÁS"
+   ========================================================= */
+.ai-recommender-bar {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ai-rec-info h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.ai-rec-info p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.ai-rec-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+.ai-rec-result {
+  background-color: var(--bg-dominant);
+  border-left: 4px solid var(--color-turquoise);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.93rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+}
+
+.filter-pill {
+  background-color: var(--bg-surface);
+  color: var(--color-white);
+  border: 1.5px solid var(--border-subtle);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  border-color: var(--color-turquoise);
+}
+
+/* Grilla 2x3 fiel al Boceto 3 */
+.courses-grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.course-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.course-card[hidden] {
+  display: none !important;
+}
+
+.course-badges {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge-noreq {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+.badge-cat {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.course-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.course-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.course-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.55rem;
+  padding-top: 0.5rem;
+}
+
+.course-actions .btn {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.86rem;
+}
+
+/* Botón ovalado inferior del Boceto 3 */
+.oval-cta-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.oval-search-more-btn {
+  min-width: 280px;
+  padding: 0.95rem 2.5rem;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  color: var(--bg-dominant);
+  border: 3px solid var(--color-turquoise);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.oval-search-more-btn:hover {
+  background-color: var(--color-turquoise);
+  color: var(--bg-dominant);
+  transform: translateY(-2px);
+}
+
+/* Modal de Demostración */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 18, 0.78);
+  z-index: 1050;
+}
+
+.demo-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--color-turquoise);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  z-index: 1100;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.demo-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.8rem;
+}
+
+.demo-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.modal-subtitle {
+  color: var(--color-turquoise);
+  font-weight: 600;
+  margin: 0.9rem 0 0.65rem;
+}
+
+.demo-steps-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.demo-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 2px solid var(--color-turquoise);
+  padding: 1.25rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-note {
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (MÓVIL Y TABLET)
+   ========================================================= */
+@media (max-width: 920px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .segments-grid,
+  .courses-grid-2x3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sketch2-layout,
+  .checklist-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sketch1-middle-row,
+  .ai-rec-controls,
+  .calc-row {
+    grid-template-columns: 1fr;
+  }
+
+  .segments-grid,
+  .courses-grid-2x3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sketch1-top-card {
+    width: 100%;
+  }
+
+  .oval-search-more-btn {
+    width: 100%;
+  }
+}

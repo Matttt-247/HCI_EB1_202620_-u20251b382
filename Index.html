@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller Abierto | Red de Espacios Comunitarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- HEADER CONSISTENTE + MENÚ HAMBURGUESA -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Taller Abierto Inicio">
+        <span class="brand-badge">TA</span>
+        <span class="brand-text">Taller <strong>Abierto</strong></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link active">Inicio y Asistente IA</a>
+        <a href="html/horarios.html" class="nav-link">Horarios y Presupuesto</a>
+        <a href="html/cursos.html" class="nav-link">Cursos sin Prerrequisitos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-voice-mini" id="btn-read-page" aria-label="Escuchar instrucciones de esta pantalla">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Escuchar</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ HAMBURGUESA DESPLEGABLE (MÓVIL / TABLET) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil" hidden>
+    <div class="drawer-header">
+      <span class="brand-text">Menú <strong>Taller Abierto</strong></span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar menú">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link active">1. Inicio y Dictado IA</a>
+      <a href="html/horarios.html" class="drawer-link">2. Horarios, Máquinas y Presupuesto</a>
+      <a href="html/cursos.html" class="drawer-link">3. Cursos y Demostraciones</a>
+    </nav>
+    <div class="drawer-accessibility">
+      <p class="drawer-label">Accesibilidad rápida</p>
+      <button type="button" class="btn btn-secondary btn-full" id="drawer-tts-btn">Escuchar guía de inicio</button>
+      <button type="button" class="btn btn-outline btn-full" id="drawer-stop-tts">Detener audio</button>
+    </div>
+  </aside>
+
+  <main class="container main-content">
+    <!-- HERO -->
+    <section class="hero-banner" data-readable="Bienvenido a Taller Abierto. Consulta horarios disponibles, condiciones de acceso, maquinaria y cursos comunitarios de costura, carpintería ligera, fabricación digital y reparación.">
+      <div class="hero-copy">
+        <span class="pill-tag">Red de Centros Comunitarios</span>
+        <h1>Espacios equipados listos para crear, reparar y aprender</h1>
+        <p>Verifica horarios reales, disponibilidad de máquinas y requisitos antes de acudir a tu sede. Sin visitas fallidas ni trámites confusos.</p>
+      </div>
+      <div class="hero-routes">
+        <a href="html/horarios.html" class="btn btn-primary">Ver Horarios y Máquinas</a>
+        <a href="html/cursos.html" class="btn btn-secondary">Explorar Cursos Iniciales</a>
+      </div>
+    </section>
+
+    <!-- BOCETO 1: MÓDULO HUMAN-AI INTERACTION (DICTADO POR VOZ + CONFIRMACIÓN + BARRA 87%) -->
+    <section class="ai-console-section" aria-labelledby="ai-console-title">
+      <div class="section-head">
+        <h2 id="ai-console-title">Asistente Inteligente y Navegación por Voz</h2>
+        <p>Dicta lo que necesitas o escribe tu consulta. El sistema valida tu intención antes de redirigirte.</p>
+      </div>
+
+      <div class="sketch1-wrapper">
+        <!-- BLOQUE SUPERIOR BOCETO 1: INDICADOR VISUAL DE ESTADO Y DECISIÓN RÁPIDA -->
+        <div class="sketch1-top-card" id="ai-avatar-card">
+          <div class="ai-person-icon" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="7" r="4"></circle>
+              <path d="M5 12c2 4 12 4 14 0"></path>
+              <line x1="12" y1="15" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <span class="ai-status-badge" id="ai-mic-status">IA lista para escucharte</span>
+          <div class="sketch1-mini-decisions">
+            <button type="button" class="mini-btn-yes" id="quick-yes-btn">SÍ</button>
+            <button type="button" class="mini-btn-no" id="quick-no-btn">NO</button>
+          </div>
+        </div>
+
+        <!-- BLOQUE CENTRAL BOCETO 1: CAJA DE CONFIRMACIÓN + BOTÓN CIRCULAR DE VOZ -->
+        <div class="sketch1-middle-row">
+          <div class="sketch1-prompt-box" role="region" aria-live="polite">
+            <label for="voice-text-input" class="prompt-label">Lo que buscas es:</label>
+            <input type="text" id="voice-text-input" class="prompt-input" value="Taller de carpintería ligera sin prerrequisitos" aria-label="Texto reconocido por voz o escrito">
+            <p class="prompt-question">¿Es correcto?</p>
+
+            <div class="prompt-actions">
+              <button type="button" class="btn btn-primary" id="confirm-yes-btn">SÍ, continuar</button>
+              <button type="button" class="btn btn-outline" id="confirm-no-btn">NO, corregir</button>
+            </div>
+
+            <!-- Atajos de prueba por si el navegador no tiene micrófono físico -->
+            <div class="voice-presets">
+              <span>Probar dictado rápido:</span>
+              <button type="button" class="chip-preset" data-query="Ver horarios disponibles y calcular presupuesto">“Horarios y presupuesto”</button>
+              <button type="button" class="chip-preset" data-query="Cursos de costura y reparación sin requisitos">“Cursos sin requisitos”</button>
+            </div>
+          </div>
+
+          <div class="sketch1-mic-column">
+            <button type="button" class="mic-circle-btn" id="mic-circle-btn" aria-label="Activar dictado por voz con IA">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
+            <span class="mic-caption" id="mic-caption">Pulsa para dictar</span>
+          </div>
+        </div>
+
+        <!-- BLOQUE INFERIOR BOCETO 1: BARRA DE PROGRESO / DISPONIBILIDAD 87% -->
+        <div class="sketch1-progress-container">
+          <div class="progress-meta">
+            <span id="progress-label">Disponibilidad de talleres y precisión de búsqueda IA</span>
+            <strong id="progress-percent">87%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 87%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENTOS OBJETIVO Y SUS 3 FUNCIONALIDADES CLAVE -->
+    <section class="segments-section" aria-labelledby="segments-title">
+      <div class="section-head">
+        <h2 id="segments-title">Soluciones diseñadas para cada perfil de usuario</h2>
+        <p>Navegación enfocada según tus necesidades dentro de la red comunitaria.</p>
+      </div>
+
+      <div class="segments-grid">
+        <!-- SEGMENTO 1: ARTESANOS -->
+        <article class="segment-card">
+          <div class="segment-top">
+            <span class="segment-badge">Perfil 01</span>
+            <h3>Artesanos y Creadores</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Visibilidad de horarios disponibles en calendario real.</li>
+            <li>Catálogo técnico de máquinas por cada taller.</li>
+            <li>Calculadora transparente de presupuesto e insumos.</li>
+          </ul>
+          <div class="ai-feature-box">
+            <strong>IA integrada:</strong> Resumen automático de máquinas, costos y disponibilidad.
+          </div>
+          <a href="html/horarios.html" class="btn btn-secondary btn-full">Ir a Horarios y Presupuesto</a>
+        </article>
+
+        <!-- SEGMENTO 2: PERSONAS CON DISCAPACIDAD -->
+        <article class="segment-card">
+          <div class="segment-top">
+            <span class="segment-badge">Perfil 02</span>
+            <h3>Accesibilidad Universal</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Escucha en voz alta de todas las instrucciones.</li>
+            <li>Navegación clara de alto contraste y lectura directa.</li>
+            <li>Control y búsqueda mediante dictado por voz.</li>
+          </ul>
+          <div class="ai-feature-box">
+            <strong>IA integrada:</strong> Dictado por voz inteligente con confirmación guiada.
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="activate-voice-guide">Activar Guía por Voz</button>
+        </article>
+
+        <!-- SEGMENTO 3: APRENDIZ -->
+        <article class="segment-card">
+          <div class="segment-top">
+            <span class="segment-badge">Perfil 03</span>
+            <h3>Aprendices</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Demostraciones paso a paso del uso de máquinas.</li>
+            <li>Instrucciones claras sin tecnicismos complejos.</li>
+            <li>Actividades abiertas sin prerrequisitos académicos.</li>
+          </ul>
+          <div class="ai-feature-box">
+            <strong>IA integrada:</strong> Sugerencias personalizadas de cursos iniciales.
+          </div>
+          <a href="html/cursos.html" class="btn btn-secondary btn-full">Ver Cursos sin Prerrequisitos</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PREVENCIÓN DE ERRORES: VERIFICACIÓN DE CONDICIONES DE ACCESO -->
+    <section class="checklist-section" aria-labelledby="checklist-title">
+      <div class="checklist-card">
+        <div>
+          <h2 id="checklist-title">Verificación previa antes de tu visita</h2>
+          <p>Marca estos 3 puntos para asegurarte de que tu acceso al taller se concrete sin contratiempos:</p>
+          <div class="checklist-items">
+            <label class="check-row">
+              <input type="checkbox" class="visit-check">
+              <span>Revisé que el día seleccionado en calendario no esté marcado como ocupado.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="visit-check">
+              <span>Verifiqué qué materiales incluye el centro y cuáles debo llevar.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="visit-check">
+              <span>Conozco las normas básicas de seguridad de la máquina a utilizar.</span>
+            </label>
+          </div>
+        </div>
+        <div class="checklist-status-box" id="checklist-feedback" aria-live="polite">
+          <strong>Estado de preparación: 0 de 3</strong>
+          <p>Completa la verificación para evitar visitas fallidas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Taller Abierto</strong> — Red de Centros Comunitarios (Costura · Carpintería · Fabricación Digital · Reparación)</p>
+      <p class="footer-note">Diseño centrado en el usuario (HCI) · Accesible en Web y Móvil</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

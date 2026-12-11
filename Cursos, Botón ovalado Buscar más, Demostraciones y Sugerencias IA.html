@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos y Demostraciones | Taller Abierto</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <!-- HEADER CONSISTENTE + MENÚ HAMBURGUESA -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Taller Abierto Inicio">
+        <span class="brand-badge">TA</span>
+        <span class="brand-text">Taller <strong>Abierto</strong></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="../index.html" class="nav-link">Inicio y Asistente IA</a>
+        <a href="horarios.html" class="nav-link">Horarios y Presupuesto</a>
+        <a href="cursos.html" class="nav-link active">Cursos sin Prerrequisitos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-voice-mini" id="btn-read-page" aria-label="Escuchar instrucciones de cursos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span>Escuchar</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ HAMBURGUESA -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil" hidden>
+    <div class="drawer-header">
+      <span class="brand-text">Menú <strong>Taller Abierto</strong></span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar menú">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="../index.html" class="drawer-link">1. Inicio y Dictado IA</a>
+      <a href="horarios.html" class="drawer-link">2. Horarios, Máquinas y Presupuesto</a>
+      <a href="cursos.html" class="drawer-link active">3. Cursos y Demostraciones</a>
+    </nav>
+    <div class="drawer-accessibility">
+      <p class="drawer-label">Accesibilidad rápida</p>
+      <button type="button" class="btn btn-secondary btn-full" id="drawer-tts-btn">Escuchar catálogo de cursos</button>
+      <button type="button" class="btn btn-outline btn-full" id="drawer-stop-tts">Detener audio</button>
+    </div>
+  </aside>
+
+  <main class="container main-content">
+    <section class="page-intro" data-readable="Catálogo de cursos prácticos para aprendices. Todos los talleres incluyen demostración guiada de máquinas, instrucciones paso a paso y no requieren estudios previos.">
+      <span class="pill-tag">Segmento Aprendices · Nivel Inicial Abierto</span>
+      <h1>Cursos Prácticos y Demostraciones</h1>
+      <p>Aprende a usar cada máquina desde cero con instrucciones claras y sin requisitos académicos previos.</p>
+    </section>
+
+    <!-- SUGERENCIAS CON IA PARA APRENDICES (SEGMENTO 3) -->
+    <section class="ai-recommender-bar" aria-labelledby="ai-rec-title">
+      <div class="ai-rec-info">
+        <h2 id="ai-rec-title">Sugerencias con IA para empezar hoy</h2>
+        <p>Elige qué te gustaría lograr y la IA te recomienda el taller ideal sin experiencia previa:</p>
+      </div>
+      <div class="ai-rec-controls">
+        <select id="interest-select" class="form-control" aria-label="Selecciona tu objetivo de aprendizaje">
+          <option value="reparar">Quiero reparar objetos o muebles del hogar</option>
+          <option value="ropa">Quiero confeccionar o arreglar mi propia ropa</option>
+          <option value="digital">Quiero aprender impresión 3D y corte láser desde cero</option>
+          <option value="madera">Quiero construir piezas básicas de madera</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="btn-ai-suggest">Sugerir Curso</button>
+      </div>
+      <div class="ai-rec-result" id="ai-rec-result" aria-live="polite">
+        <strong>Sugerencia IA:</strong> Inicia con <em>Curso 4: Reparación Básica de Electrodomésticos</em> — 100% práctico, herramientas incluidas y sin prerrequisitos.
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN FACETADA (MÚLTIPLE OPCIÓN DE FILTRADO) -->
+    <div class="filter-bar" role="group" aria-label="Filtrar cursos por especialidad">
+      <button type="button" class="filter-pill active" data-filter="todos">Todos los cursos</button>
+      <button type="button" class="filter-pill" data-filter="costura">Costura</button>
+      <button type="button" class="filter-pill" data-filter="carpinteria">Carpintería</button>
+      <button type="button" class="filter-pill" data-filter="digital">Fabricación Digital</button>
+      <button type="button" class="filter-pill" data-filter="reparacion">Reparación</button>
+    </div>
+
+    <!-- BOCETO 3: GRILLA 2x3 DE CURSOS + BOTÓN OVALADO "BUSCAR MÁS" -->
+    <section class="sketch3-catalog">
+      <div class="courses-grid-2x3" id="courses-grid">
+        <!-- Curso 1 -->
+        <article class="course-card" data-category="costura">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Costura</span>
+          </div>
+          <h3>Curso 1: Uso de Máquina Recta desde Cero</h3>
+          <p>Aprende a enhebrar, regular tensión y realizar costuras firmes de forma segura.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Máquina Recta Industrial"
+              data-steps="Paso 1: Verifica que el prensatelas esté arriba y la máquina apagada al enhebrar.|Paso 2: Coloca el carrete inferior en sentido horario hasta escuchar un clic.|Paso 3: Guía el hilo superior por los tensores numerados del 1 al 4.|Paso 4: Enciende el interruptor verde, pisa suavemente el pedal y guía la tela sin jalar.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 1: Uso de Máquina Recta desde Cero. Sin prerrequisitos. Aprende a enhebrar, regular tensión y realizar costuras firmes de forma segura.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- Curso 2 -->
+        <article class="course-card" data-category="carpinteria">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Carpintería</span>
+          </div>
+          <h3>Curso 2: Cortes Limpios y Ensamble Ligero</h3>
+          <p>Domina la sierra caladora y el lijado orbital para crear repisas y cajas.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Sierra Caladora y Lijado Seguro"
+              data-steps="Paso 1: Colócate lentes de seguridad y sujeta la madera a la mesa con prensas.|Paso 2: Apoya toda la base metálica de la sierra antes de encenderla.|Paso 3: Avanza despacio siguiendo la línea trazada sin forzar la hoja.|Paso 4: Desconecta la máquina antes de retirar el retazo de madera.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 2: Cortes Limpios y Ensamble Ligero. Sin prerrequisitos. Domina la sierra caladora y el lijado orbital para crear repisas y cajas.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- Curso 3 -->
+        <article class="course-card" data-category="digital">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Fab. Digital</span>
+          </div>
+          <h3>Curso 3: Tu Primera Pieza en Impresión 3D</h3>
+          <p>Prepara un modelo digital básico y configura la impresora paso a paso.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Impresión 3D Inicial"
+              data-steps="Paso 1: Limpia la cama magnética con alcohol isopropílico antes de iniciar.|Paso 2: Selecciona el filamento PLA y presiona 'Cargar filamento' en pantalla.|Paso 3: Inserta la tarjeta SD con tu archivo laminado y elige 'Imprimir'.|Paso 4: Espera a que la cama enfríe por debajo de 35 grados antes de despegar la pieza.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 3: Tu Primera Pieza en Impresión 3D. Sin prerrequisitos. Prepara un modelo digital básico y configura la impresora paso a paso.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- Curso 4 -->
+        <article class="course-card" data-category="reparacion">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Reparación</span>
+          </div>
+          <h3>Curso 4: Diagnóstico y Reparación de Cables</h3>
+          <p>Identifica fallas comunes en lámparas, licuadoras y pequeños aparatos.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Uso de Multímetro y Continuidad"
+              data-steps="Paso 1: Asegúrate de que el aparato esté completamente desenchufado.|Paso 2: Gira la perilla del multímetro al símbolo de continuidad (onda sonora).|Paso 3: Toca ambos extremos del cable con las puntas roja y negra.|Paso 4: Si emite pitido continuo, el cable está sano; si no suena, procede al reemplazo.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 4: Diagnóstico y Reparación de Cables. Sin prerrequisitos. Identifica fallas comunes en lámparas, licuadoras y pequeños aparatos.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- Curso 5 -->
+        <article class="course-card" data-category="digital">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Fab. Digital</span>
+          </div>
+          <h3>Curso 5: Grabado y Corte Láser Creativo</h3>
+          <p>Transforma dibujos simples en piezas personalizadas de madera MDF o acrílico.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Cortadora Láser CO2"
+              data-steps="Paso 1: Enciende el extractor de humo y el enfriador de agua antes del láser.|Paso 2: Coloca la plancha de MDF plana sobre la rejilla.|Paso 3: Calibra la altura del cabezal usando la pieza guía de distancia.|Paso 4: Cierra la tapa protectora y presiona 'Start' supervisando todo el proceso.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 5: Grabado y Corte Láser Creativo. Sin prerrequisitos. Transforma dibujos simples en piezas personalizadas de madera o acrílico.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- Curso 6 -->
+        <article class="course-card" data-category="costura">
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Costura</span>
+          </div>
+          <h3>Curso 6: Remallado y Acabados Profesionales</h3>
+          <p>Evita que las telas se deshilachen y da terminaciones limpias a tus prendas.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Máquina Remalladora 4 Hilos"
+              data-steps="Paso 1: Verifica la guía de colores para los 4 hilos antes de encender.|Paso 2: Retira alfileres de la tela para no dañar la cuchilla lateral.|Paso 3: Coloca el borde de la tela justo frente al prensatelas.|Paso 4: Mantén velocidad constante y deja una cadena de hilo de 5 cm al terminar.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 6: Remallado y Acabados Profesionales. Sin prerrequisitos. Evita que las telas se deshilachen y da terminaciones limpias a tus prendas.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <!-- CURSOS EXTRA OCULTOS HASTA PULSAR EL BOTÓN OVALADO "BUSCAR MÁS" (BOCETO 3) -->
+        <article class="course-card extra-course" data-category="carpinteria" hidden>
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Carpintería</span>
+          </div>
+          <h3>Curso 7: Restauración de Sillas y Muebles</h3>
+          <p>Técnicas sencillas de encolado, prensado y barnizado ecológico al agua.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Encolado y Prensado de Uniones"
+              data-steps="Paso 1: Retira restos de cola antigua con lija grano 120.|Paso 2: Aplica cola blanca de carpintero en ambas caras de la espiga.|Paso 3: Ajusta con prensas rápidas y limpia el exceso con un paño húmedo.|Paso 4: Deja secar 4 horas antes de aplicar el acabado final.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 7: Restauración de Sillas y Muebles. Sin prerrequisitos. Técnicas sencillas de encolado, prensado y barnizado ecológico.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <article class="course-card extra-course" data-category="reparacion" hidden>
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Reparación</span>
+          </div>
+          <h3>Curso 8: Soldadura Electrónica Básica</h3>
+          <p>Aprende a soldar componentes sueltos en placas y controles remotos.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Estación de Soldadura con Estaño"
+              data-steps="Paso 1: Ajusta la temperatura de la estación a 350 grados centígrados.|Paso 2: Limpia la punta del cautín en la esponja húmeda.|Paso 3: Calienta el pin y la pista durante 2 segundos y acerca el estaño.|Paso 4: Retira primero el estaño y luego el cautín logrando un cono brillante.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 8: Soldadura Electrónica Básica. Sin prerrequisitos. Aprende a soldar componentes sueltos en placas y controles remotos.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+
+        <article class="course-card extra-course" data-category="costura" hidden>
+          <div class="course-badges">
+            <span class="badge-noreq">Sin prerrequisitos</span>
+            <span class="badge-cat">Costura</span>
+          </div>
+          <h3>Curso 9: Upcycling y Reciclaje Textil</h3>
+          <p>Convierte prendas en desuso en bolsos resistentes y organizadores.</p>
+          <div class="course-actions">
+            <button type="button" class="btn btn-secondary btn-demo"
+              data-title="Demostración: Corte con Cúter Rotatorio y Tapete"
+              data-steps="Paso 1: Extiende la prenda sobre el tapete de corte autocicatrizante.|Paso 2: Apoya la regla acrílica firmemente con la mano no dominante.|Paso 3: Desliza el cúter rotatorio hacia adelante y activa su seguro al terminar.|Paso 4: Une las piezas con puntada recta reforzada en las asas.">
+              Ver demostración
+            </button>
+            <button type="button" class="btn btn-outline btn-tts-card" data-speech="Curso 9: Upcycling y Reciclaje Textil. Sin prerrequisitos. Convierte prendas en desuso en bolsos resistentes y organizadores.">
+              Escuchar
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- BOTÓN OVALADO INFERIOR DEL BOCETO 3: "BUSCAR MÁS" -->
+      <div class="oval-cta-wrapper">
+        <button type="button" class="oval-search-more-btn" id="btn-search-more" aria-expanded="false">
+          Buscar más
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DEMOSTRACIÓN PASO A PASO (PARA APRENDICES + LECTURA POR VOZ) -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden></div>
+  <div class="demo-modal" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="demo-modal-header">
+      <h2 id="demo-modal-title">Demostración de Máquina</h2>
+      <button type="button" class="drawer-close" id="demo-modal-close" aria-label="Cerrar demostración">&times;</button>
+    </div>
+    <div class="demo-modal-body">
+      <p class="modal-subtitle">Instrucciones claras paso a paso antes de operar el equipo:</p>
+      <ol class="demo-steps-list" id="demo-steps-list"></ol>
+    </div>
+    <div class="demo-modal-footer">
+      <button type="button" class="btn btn-secondary" id="modal-listen-btn">Escuchar pasos</button>
+      <a href="horarios.html" class="btn btn-primary">Reservar horario en este taller</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Taller Abierto</strong> — Aprendizaje inclusivo, paso a paso y sin barreras</p>
+      <p class="footer-note">Diseño centrado en el usuario (HCI)</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
